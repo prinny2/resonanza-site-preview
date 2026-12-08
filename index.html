@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ResonAnza · Groundwater maps near onshore oil fields, from public records</title>
+<meta name="description" content="ResonAnza is an AI geoscience platform that turns decades of public oil-exploration records into maps of groundwater near onshore oil fields, with explicit uncertainty and the origin of every number.">
+<meta name="theme-color" content="#04140f">
+<meta name="color-scheme" content="dark light">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://resonanza.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://resonanza.com.br/">
+<meta property="og:site_name" content="ResonAnza">
+<meta property="og:title" content="ResonAnza · Groundwater maps near onshore oil fields">
+<meta property="og:description" content="Decades of public oil-well records, read by AI and turned into groundwater maps with explicit uncertainty. First result: a 1-km map of the Açu aquifer, Potiguar Basin.">
+<meta property="og:image" content="https://resonanza.com.br/og.jpg?v=2026-12">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Map of the Açu aquifer in the onshore Potiguar Basin: depth to top, thickness and uncertainty">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ResonAnza · Groundwater maps near onshore oil fields">
+<meta name="twitter:description" content="Decades of public oil-well records, read by AI and turned into groundwater maps with explicit uncertainty.">
+<meta name="twitter:image" content="https://resonanza.com.br/og.jpg?v=2026-12">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"ResonAnza","url":"https://resonanza.com.br/","logo":"https://resonanza.com.br/logo.png","email":"contato@resonanza.com.br","taxID":"67.046.121/0001-45","description":"AI geoscience platform that turns decades of public oil-exploration records into maps of groundwater near onshore oil fields, with explicit uncertainty.","address":{"@type":"PostalAddress","addressLocality":"Belém","addressRegion":"PA","addressCountry":"BR"},"contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"contato@resonanza.com.br","telephone":"+55-91-99287-5776","availableLanguage":["en","pt-BR"]}}
+</script>
+<script>
+// Theme and language before first paint (no flash).
+(function(){try{var t=localStorage.getItem('rz-theme');if(t)document.documentElement.dataset.theme=t;
+var l=localStorage.getItem('rz-lang')||(/[?&]lang=pt/.test(location.search)?'pt':'');if(l==='pt')document.documentElement.dataset.lang='pt';}catch(e){}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/acu-infographic-1400.webp" imagesrcset="assets/acu-infographic-1400.webp 1400w, assets/acu-infographic.webp 3000w" imagesizes="(min-width: 1280px) 1200px, 100vw" media="(min-width: 641px)">
+<link rel="preload" as="image" href="assets/acu-infographic-mobile.webp" media="(max-width: 640px)">
+<style>
+/* ResonAnza identity: deep green, emerald, gold; Instrument Serif + IBM Plex. Dark is the brand default; light is opt-in. */
+:root{
+  --bg:#04140f;--bg2:#072019;--card:rgba(14,48,38,.55);--card-solid:#0b261e;--ink:#ecfdf5;--mut:#a3c4b8;--dim:#6f9486;
+  --line:rgba(110,231,183,.13);--line2:rgba(110,231,183,.28);
+  --agua:#34d399;--agua2:rgba(52,211,153,.12);--water:#2b8fb3;--sky:#7dd3fc;--gold:#fbbf24;--rose:#fb7185;
+  --areia:#3a3424;--folhelho:#3f4744;--rocha:#1d2a22;--steel:#8a949c;--oleo:#fbbf24;--oleo-fill:#f59e0b;
+  --m:#34d399;--l:#7dd3fc;--c:#c4b5fd;--i:#fbbf24;--ok:#34d399;--no:#fb7185;
+  --paper:#f4f7f5;--shadow:none;--grid:rgba(110,231,183,.13);
+  --serif:"Instrument Serif",Georgia,serif;--sans:"IBM Plex Sans",system-ui,-apple-system,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --max:1180px;--pad:clamp(20px,5vw,64px);--r:18px;color-scheme:dark;
+}
+:root[data-theme=light]{
+  --bg:#f4f8f5;--bg2:#e9f1ec;--card:#ffffff;--card-solid:#ffffff;--ink:#04140f;--mut:#3d5a4f;--dim:#5d7a6e;
+  --line:rgba(4,20,15,.10);--line2:rgba(4,20,15,.2);
+  --agua:#047857;--agua2:rgba(4,120,87,.10);--water:#1f7fa6;--sky:#0369a1;--gold:#b45309;--rose:#be123c;
+  --areia:#e9dcc0;--folhelho:#8b8f8a;--rocha:#cdbf98;--steel:#3b3f44;--oleo:#b45309;--oleo-fill:#d97706;
+  --m:#047857;--l:#0369a1;--c:#6d28d9;--i:#b45309;--ok:#047857;--no:#be123c;
+  --paper:#ffffff;--shadow:0 1px 2px rgba(4,20,15,.05),0 8px 24px rgba(4,20,15,.06);--grid:rgba(4,20,15,.06);color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(55% 45% at 78% 12%,rgba(16,185,129,.16),transparent 70%),radial-gradient(45% 35% at 0% 100%,rgba(245,158,11,.05),transparent 70%),linear-gradient(var(--bg),var(--bg2))}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.45;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(65% 55% at 65% 20%,#000,transparent);mask-image:radial-gradient(65% 55% at 65% 20%,#000,transparent)}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+.gain img{width:100%;border-radius:8px}
+a{color:var(--agua);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--card-solid);color:var(--ink);padding:8px 14px;border-radius:10px;z-index:99}
+.skip:focus{left:12px}
+.num,.stat b,.big,.gap-num b,.heat-side b,.src b{font-variant-numeric:tabular-nums}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.3) blur(12px);-webkit-backdrop-filter:saturate(1.3) blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font:400 26px/1 var(--serif);color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand img{width:32px;height:32px;border-radius:8px}
+.brand span{color:var(--agua);font-style:italic}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{color:var(--mut);text-decoration:none;font:500 14px/1 var(--sans);padding:10px 11px;border-radius:10px}
+.nav a:hover{color:var(--ink);background:var(--agua2)}
+.tools{display:flex;gap:6px}
+.btn-i{font:500 12.5px/1 var(--mono);color:var(--ink);background:transparent;border:1px solid var(--line2);border-radius:999px;height:36px;min-width:36px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+.btn-i:hover{border-color:var(--agua)}
+.btn-i svg{width:17px;height:17px}
+.btn-i .on{color:var(--agua)}.btn-i .off{color:var(--dim)}
+.ic-moon{display:none}:root[data-theme=light] .ic-moon{display:block}:root[data-theme=light] .ic-sun{display:none}
+@media (max-width:900px){.nav{display:none}.tools{margin-left:auto}}
+
+/* type */
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.02;margin:0;text-wrap:balance;letter-spacing:-.005em}
+h1{font-size:clamp(44px,6.6vw,84px)}
+h2{font-size:clamp(36px,4.4vw,56px)}
+h1 em,h2 em{font-style:italic;color:var(--agua)}
+h3{font:600 19px/1.25 var(--sans);margin:0;text-wrap:balance}
+p{margin:0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 12px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--agua)}
+.eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--mut);max-width:62ch}
+section{padding:clamp(60px,8vw,112px) 0;scroll-margin-top:64px;border-top:1px solid var(--line)}
+section.hero{border-top:0}
+.sec-h{display:grid;gap:14px;margin-bottom:clamp(26px,3.5vw,44px);max-width:780px}
+.alt{background:color-mix(in srgb,var(--bg2) 55%,transparent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+
+/* origin badges */
+.tag{display:inline-flex;align-items:center;gap:6px;font:500 11.5px/1.4 var(--mono);letter-spacing:.02em;padding:3px 9px 3px 7px;border-radius:999px;border:1px solid color-mix(in srgb,var(--t) 40%,transparent);background:color-mix(in srgb,var(--t) 10%,transparent);color:var(--t);white-space:nowrap;vertical-align:middle}
+.tag::before{content:"";width:8px;height:8px;flex:none}
+.tag.m{--t:var(--m)}.tag.m::before{background:currentColor;border-radius:50%}
+.tag.l{--t:var(--l)}.tag.l::before{border:1.5px solid currentColor;border-radius:1px;width:6px;height:8px}
+.tag.c{--t:var(--c)}.tag.c::before{background:currentColor;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.tag.i{--t:var(--i)}.tag.i::before{border:1.5px dashed currentColor;border-radius:50%;width:6px;height:6px}
+
+/* hero */
+.hero{padding:clamp(40px,7vw,88px) 0 clamp(48px,7vw,88px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero h1{margin:18px 0 20px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px/1 var(--sans);padding:14px 20px;border-radius:999px;text-decoration:none;border:1px solid transparent}
+.btn.p{background:var(--agua);color:var(--bg)}
+.btn.s{border-color:var(--line2);color:var(--ink)}
+.btn:hover{filter:brightness(1.08)}
+.stats{display:grid;gap:10px}
+.stat{padding:16px 18px;display:grid;grid-template-columns:auto 1fr;gap:2px 16px;align-items:center}
+.stat b{font:400 clamp(40px,4vw,52px)/1 var(--serif);color:var(--agua);grid-row:span 2}
+.stat span{font-size:15px;color:var(--mut);line-height:1.35}
+.stat .tag{justify-self:start;margin-top:4px}
+.fig{margin:clamp(30px,4vw,48px) 0 0;padding:clamp(8px,1.2vw,14px);overflow:hidden}
+.fig img{width:100%;height:auto;border-radius:10px}
+.paper{background:var(--paper);border-radius:12px;padding:6px}
+.figcap{font-size:14px;color:var(--mut);margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:0 4px 4px}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
+
+/* three questions + cross-section */
+.q-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+.corte{overflow:hidden;position:sticky;top:84px;background:var(--card-solid)}
+.corte svg{width:100%;height:auto}
+.qs{display:grid;gap:12px}
+.q{width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;cursor:pointer;display:grid;gap:4px;box-shadow:var(--shadow)}
+.q:hover{border-color:var(--line2)}
+.q[aria-expanded=true]{border-color:var(--qc,var(--agua));box-shadow:0 0 0 3px color-mix(in srgb,var(--qc,var(--agua)) 16%,transparent)}
+.qn{font:500 12px/1 var(--mono);letter-spacing:.12em;color:var(--qc,var(--agua));display:flex;align-items:center;gap:10px}
+.qn i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;font-size:12px;letter-spacing:0}
+.qt{font:600 19px/1.3 var(--sans)}
+.big{font:400 clamp(34px,3.6vw,46px)/1.05 var(--serif);color:var(--qc,var(--agua));margin-top:4px}
+.sub{font-size:15px;color:var(--mut)}
+.det{border-top:1px solid var(--line);margin-top:10px;padding-top:12px;font-size:15px}
+.det[hidden]{display:none}
+.det ul{margin:8px 0 0;padding-left:18px}.det li{margin:4px 0}
+.q2{--qc:var(--gold)}.q3{--qc:var(--sky)}
+.mk{transition:opacity .25s}
+.corte[data-q] .mk{opacity:.4}
+.corte[data-q="1"] .mk1,.corte[data-q="2"] .mk2,.corte[data-q="3"] .mk3{opacity:1}
+.flow{stroke-dasharray:6 14}
+@media (prefers-reduced-motion:no-preference){.flow{animation:flow 6s linear infinite}@keyframes flow{to{stroke-dashoffset:-60}}}
+@media (max-width:900px){.q-grid{grid-template-columns:1fr}.corte{position:static}}
+
+/* pipeline */
+.sources{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.src{display:flex;align-items:center;gap:14px;padding:12px 18px;border-radius:14px}
+.src b{font:400 34px/1 var(--serif);color:var(--agua)}
+.src span{font-size:14px;color:var(--mut);line-height:1.35}
+.pipe{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;counter-reset:s}
+.pipe li{position:relative;padding:18px 16px 16px;display:grid;gap:8px;align-content:start;counter-increment:s}
+.pipe li::after{content:"";position:absolute;right:-13px;top:40px;width:12px;height:12px;background:var(--agua);clip-path:polygon(0 0,100% 50%,0 100%);z-index:1}
+.pipe li:last-child::after{display:none}
+.pipe .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--agua2);color:var(--agua)}
+.pipe .ico svg{width:24px;height:24px}
+.pipe li:nth-child(4) .ico{background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
+.pipe li:nth-child(5) .ico{background:color-mix(in srgb,var(--i) 14%,transparent);color:var(--i)}
+.pipe li:last-child .ico{background:color-mix(in srgb,var(--sky) 14%,transparent);color:var(--sky)}
+.pipe h3{font-size:16px}
+.pipe h3::before{content:"0" counter(s) "  ";font:500 12px var(--mono);color:var(--dim);display:block;margin-bottom:4px}
+.pipe p{font-size:14px;color:var(--mut);line-height:1.45}
+.laptop{display:flex;align-items:center;gap:14px;margin-top:18px;padding:14px 18px;border:1px dashed var(--line2);border-radius:14px;color:var(--mut);font-size:15px}
+.laptop svg{width:34px;height:34px;color:var(--agua);flex:none}
+.laptop b{color:var(--ink);font-weight:600}
+@media (max-width:1060px){.pipe{grid-template-columns:repeat(3,minmax(0,1fr))}.pipe li:nth-child(3)::after{display:none}}
+@media (max-width:620px){.pipe{grid-template-columns:1fr;gap:16px}.pipe li{grid-template-columns:auto 1fr;column-gap:14px}.pipe li .ico{grid-row:span 2}.pipe li::after,.pipe li:nth-child(3)::after{display:block;left:34px;right:auto;top:auto;bottom:-14px;transform:rotate(90deg)}.pipe li:last-child::after{display:none}}
+
+/* Açu result */
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.res .card{padding:clamp(18px,2.4vw,28px);display:grid;gap:14px;align-content:start}
+.res svg{width:100%;height:auto}
+.res .note{font-size:15px;color:var(--mut)}
+.err-row{display:grid;gap:6px}
+.err-row .lbl{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:500;flex-wrap:wrap}
+.err-row .lbl>span:last-child{font-family:var(--mono);font-size:13.5px}
+.track{height:16px;border-radius:8px;background:var(--agua2);position:relative;overflow:hidden}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:8px}
+.ok{color:var(--ok)}.no{color:var(--no)}
+.scale{display:flex;justify-content:space-between;font:500 11.5px var(--mono);color:var(--dim)}
+.gain{margin-top:20px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:22px;align-items:center;padding:clamp(14px,2vw,22px)}
+.gain h3{margin-bottom:10px;font:400 clamp(26px,2.6vw,32px)/1.1 var(--serif)}
+.gain p{color:var(--mut);font-size:15px}
+.gain p+p{margin-top:10px}
+@media (max-width:900px){.res,.gain{grid-template-columns:1fr}}
+
+/* gap */
+.gap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center}
+.gap .card{padding:clamp(14px,2vw,22px)}
+.gap svg{width:100%;height:auto}
+.gap-num{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:18px 0 6px}
+.gap-num b{font:400 clamp(64px,7vw,96px)/.9 var(--serif);color:var(--agua)}
+.gap-num span{font:400 clamp(26px,2.6vw,34px)/1 var(--serif);color:var(--mut)}
+.callout{margin-top:18px;padding:14px 16px;border-left:3px solid var(--gold);background:var(--card);border-radius:0 12px 12px 0;font-size:15px}
+.callout b{font-weight:600}
+.wleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin-top:10px}
+.wleg span{display:inline-flex;align-items:center;gap:6px}
+.wleg i{width:10px;height:10px;border-radius:50%;display:inline-block}
+@media (max-width:900px){.gap{grid-template-columns:1fr}}
+
+/* heat */
+.heat{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+.heat .fig{margin:0}
+.heat-side{display:grid;gap:12px}
+.heat-side .card{padding:18px 20px}
+.heat-side b{display:block;font:400 clamp(36px,3.6vw,46px)/1.05 var(--serif);color:var(--agua)}
+.heat-side span{font-size:15px;color:var(--mut)}
+.thermo{display:flex;align-items:center;gap:10px;margin-top:10px}
+.thermo .bar{flex:1;height:12px;border-radius:6px;background:linear-gradient(90deg,#000004,#420a68,#932667,#dd513a,#fca50a,#fcffa4);position:relative}
+.thermo .bar i{position:absolute;top:-5px;bottom:-5px;left:calc((26 - 10)/40*100%);width:calc(3/40*100%);border:2px solid var(--ink);border-radius:6px}
+.thermo small{font:500 11.5px var(--mono);color:var(--dim)}
+@media (max-width:900px){.heat{grid-template-columns:1fr}}
+
+/* honesty */
+.hon{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.hon .card{padding:clamp(18px,2.4vw,28px)}
+.hon h3{display:flex;align-items:center;gap:10px;margin-bottom:16px;font:400 30px/1.1 var(--serif)}
+.hon h3 svg{width:26px;height:26px;flex:none}
+.hon ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.hon li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:16px;line-height:1.45}
+.hon li::before{content:"";width:12px;height:12px;margin-top:6px;border-radius:50%}
+.hon .k li::before{background:var(--ok)}
+.hon .u li::before{border:2px dashed var(--no);width:9px;height:9px}
+.hon .k{border-top:3px solid var(--ok)}.hon .u{border-top:3px solid var(--no)}
+.hon .k h3{color:var(--ok)}.hon .u h3{color:var(--no)}
+.neg{margin-top:20px;display:flex;gap:14px;align-items:flex-start;padding:18px 20px;font-size:15px;color:var(--mut);border-left:3px solid var(--c)}
+.neg svg{width:26px;height:26px;flex:none;color:var(--c)}
+.neg b{color:var(--ink);font-weight:600}
+.pill{display:inline-block;font:500 11.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--no);border:1px solid color-mix(in srgb,var(--no) 45%,transparent);border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+@media (max-width:800px){.hon{grid-template-columns:1fr}}
+
+/* origin + use */
+.orig,.use{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.orig .card,.use .card{padding:18px;display:grid;gap:10px;align-content:start}
+.orig .tag{font-size:12.5px;justify-self:start}
+.orig p,.use p{font-size:15px;color:var(--mut);line-height:1.45}
+.orig .ex{font-size:14px;color:var(--ink);border-top:1px dashed var(--line2);padding-top:10px}
+.use svg{width:30px;height:30px;color:var(--agua)}
+@media (max-width:980px){.orig,.use{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.orig,.use{grid-template-columns:1fr}}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;padding:clamp(24px,4vw,48px);background:radial-gradient(80% 120% at 100% 0%,rgba(52,211,153,.14),transparent 60%),var(--card)}
+.contact .cta{margin-top:0;justify-content:flex-end}
+@media (max-width:800px){.contact{grid-template-columns:1fr}.contact .cta{justify-content:flex-start}}
+footer{padding:28px 0 44px;color:var(--dim);font:400 13px/1.6 var(--mono);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+@media (max-width:420px){.btn{width:100%;justify-content:center}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-pt="Pular para o conteúdo">Skip to content</a>
+
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="#top" aria-label="ResonAnza, home"><img src="favicon.png" srcset="favicon.png 1x, logo.png 4x" alt="" width="32" height="32">Reson<span>Anza</span></a>
+  <nav class="nav" aria-label="Sections" data-pt-aria="Seções">
+   <a href="#questions" data-pt="Perguntas">Questions</a>
+   <a href="#how" data-pt="Como funciona">How it works</a>
+   <a href="#result" data-pt="Resultado">Result</a>
+   <a href="#honesty" data-pt="Honestidade">Honesty</a>
+   <a href="#contact" data-pt="Contato">Contact</a>
+  </nav>
+  <div class="tools">
+   <button class="btn-i" id="lang" type="button" aria-label="Ver em português" data-pt-aria="View in English"><span class="l-en">EN</span><span aria-hidden="true">·</span><span class="l-pt">PT</span></button>
+   <button class="btn-i" id="theme" type="button" aria-label="Switch light or dark theme" data-pt-aria="Alternar tema claro ou escuro">
+    <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+   </button>
+  </div>
+ </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="top">
+ <div class="wrap">
+  <div class="hero-grid">
+   <div>
+    <span class="eyebrow" data-pt="Geociência com IA · dado público">AI geoscience · public records</span>
+    <h1 data-pt="Mapas da <em>água subterrânea</em> perto de campos de petróleo em terra, feitos com décadas de registros públicos.">Maps of <em>groundwater</em> near onshore oil fields, built from decades of public records.</h1>
+    <p class="lead" data-pt="A ResonAnza lê os arquivos antigos de poços de petróleo que o Brasil já tornou públicos e os transforma em mapas do subsolo, com a incerteza declarada e a origem de cada número.">ResonAnza reads the old oil-well files Brazil has already made public and turns them into maps of the subsurface, with explicit uncertainty and the origin of every number.</p>
+    <div class="cta">
+     <a class="btn p" href="#result" data-pt="Ver o resultado do Açu">See the Açu result</a>
+     <a class="btn s" href="#how" data-pt="Como funciona">How it works</a>
+    </div>
+   </div>
+   <div class="stats">
+    <div class="stat card"><b>451</b><span data-pt="poços de petróleo com o topo do Açu lido nos arquivos antigos">oil wells with the Açu top read from their old files</span><span class="tag l" data-pt="Lido do documento">Read from document</span></div>
+    <div class="stat card"><b>1 km</b><span data-pt="grade com profundidade do topo, espessura e incerteza explícita">grid with depth to top, thickness and explicit uncertainty</span><span class="tag i" data-pt="Inferido">Inferred</span></div>
+    <div class="stat card"><b>24 m</b><span data-pt="erro mediano no topo, em teste cego com blocos espaciais de 15 km">median error on the top, blind test with 15-km spatial blocks</span><span class="tag c" data-pt="Calculado">Calculated</span></div>
+   </div>
+  </div>
+
+  <figure class="fig card" style="margin-bottom:0">
+   <picture>
+    <source media="(max-width: 640px)" srcset="assets/acu-infographic-mobile.webp" width="1080" height="1350">
+    <img src="assets/acu-infographic-1400.webp" srcset="assets/acu-infographic-1400.webp 1400w, assets/acu-infographic.webp 3000w" sizes="(min-width: 1280px) 1160px, 100vw" width="3000" height="1140" fetchpriority="high"
+     alt="Açu aquifer, onshore Potiguar Basin: a 1-km grid inferred from 451 legacy oil-well records. Three maps: depth to the top of the Açu (0 to about 850 m, shallow in the west and south); Açu thickness, a preliminary estimate; and the 90% prediction interval of the top (cross-validated coverage 89%), narrow near the wells and wide in the far east, where gold circles mark the 10 points with the highest expected information gain. Notes below the maps: blind test with 15-km spatial blocks, median error 24 m on the aquifer top; base and thickness differ about 84 m from published studies (preliminary); salinity from well logs does not yet beat a depth-only baseline (paused); about 7,600 wells are deeper than the aquifer and casing and cement across it are documented in 63, a documentation gap."
+     data-pt-alt="Aquífero Açu, Bacia Potiguar em terra: grade de 1 km inferida a partir de 451 registros antigos de poços de petróleo. Três mapas: profundidade do topo do Açu (de 0 a cerca de 850 m, raso a oeste e ao sul); espessura do Açu, estimativa preliminar; e o intervalo de previsão de 90% do topo (cobertura validada de 89%), estreito perto dos poços e largo no extremo leste, onde círculos dourados marcam os 10 pontos de maior ganho de informação esperado. Notas abaixo dos mapas: teste cego com blocos espaciais de 15 km, erro mediano de 24 m no topo; base e espessura diferem cerca de 84 m de estudos publicados (preliminar); salinidade pelos perfis ainda não vence uma linha de base só com profundidade (pausado); cerca de 7.600 poços passam do aquífero e o revestimento e o cimento nele estão documentados em 63, uma lacuna de documentação. Rótulos em inglês.">
+   </picture>
+   <figcaption class="figcap"><span data-pt="Aquífero Açu, Bacia Potiguar em terra. Topos">Açu aquifer, onshore Potiguar Basin. Tops</span> <span class="tag l" data-pt="Lido do documento">Read from document</span> <span data-pt="em 451 poços; grade de 1 km">at 451 wells; 1-km grid</span> <span class="tag i" data-pt="Inferido">Inferred</span> <span data-pt="· Base e espessura: preliminares.">· Base and thickness: preliminary.</span></figcaption>
+  </figure>
+ </div>
+</section>
+
+<!-- THREE QUESTIONS -->
+<section class="alt" id="questions" aria-labelledby="q-h">
+ <div class="wrap">
+  <div class="sec-h">
+   <span class="eyebrow" data-pt="Três perguntas">Three questions</span>
+   <h2 id="q-h" data-pt="Água doce perto do petróleo, em três perguntas.">Fresh water near oil, in three questions.</h2>
+   <p class="lead" data-pt="Toque numa pergunta para ver onde ela mora no subsolo.">Tap a question to see where it lives underground.</p>
+  </div>
+  <div class="q-grid">
+   <div class="corte card" id="corte" data-q="1">
+    <svg viewBox="0 0 600 460" role="img" aria-labelledby="cs-t cs-d">
+     <title id="cs-t" data-pt="Corte geológico esquemático">Schematic geological cross-section</title>
+     <desc id="cs-d" data-pt="Um poço de água raso capta um aquífero de areia. Abaixo, um selo de folhelho separa o aquífero do óleo. Dois poços de petróleo atravessam o aquífero: em um, o revestimento e o cimento no trecho do aquífero estão documentados; no outro, os arquivos públicos não dizem. A pergunta é: o cimento cobre o aquífero?">A shallow water well draws from a sand aquifer. Below it, a shale seal separates the aquifer from the oil. Two oil wells cross the aquifer: in one, casing and cement across the aquifer are documented; in the other, the public files are silent. The question is: is the cement across the aquifer?</desc>
+     <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky)" stop-opacity=".22"/><stop offset="1" stop-color="var(--card)"/></linearGradient>
+      <pattern id="sand" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#b89a5e" opacity=".5"/><circle cx="8" cy="7" r="1" fill="#b89a5e" opacity=".4"/></pattern>
+      <pattern id="shale" width="16" height="6" patternUnits="userSpaceOnUse"><path d="M0 3h16" stroke="#5d615c" stroke-width="1" opacity=".55"/></pattern>
+     </defs>
+     <rect width="600" height="72" fill="url(#sky)"/>
+     <path d="M0 72 Q150 62 300 70 T600 66 V122 H0Z" fill="var(--areia)"/><path d="M0 72 Q150 62 300 70 T600 66 V122 H0Z" fill="url(#sand)"/>
+     <path d="M0 122 H600 V217 Q300 207 0 224Z" fill="var(--water)" opacity=".9"/>
+     <path d="M0 122 H600 V217 Q300 207 0 224Z" fill="url(#sand)" opacity=".55"/>
+     <rect x="0" y="112" width="600" height="20" fill="#5cc2e6" opacity=".22"/>
+     <path d="M0 122 H600" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 5" opacity=".8"/>
+     <path class="flow" d="M20 172 H580" stroke="#fff" stroke-width="2" opacity=".7"/>
+     <path d="M0 224 Q300 207 600 217 V264 Q300 257 0 272Z" fill="var(--folhelho)"/><path d="M0 224 Q300 207 600 217 V264 Q300 257 0 272Z" fill="url(#shale)"/>
+     <path d="M0 272 Q300 257 600 264 V460 H0Z" fill="var(--rocha)"/>
+     <ellipse cx="400" cy="372" rx="150" ry="28" fill="#2a2418" opacity=".88"/>
+     <!-- water well -->
+     <circle cx="120" cy="68" r="7" fill="var(--sky)"/><rect x="117" y="68" width="6" height="92" fill="var(--sky)"/>
+     <!-- oil well A: documented -->
+     <rect x="298" y="40" width="14" height="330" fill="var(--steel)"/><rect x="294" y="28" width="22" height="14" rx="2" fill="var(--steel)"/>
+     <rect x="292" y="116" width="6" height="114" fill="#9aa0a6"/><rect x="312" y="116" width="6" height="114" fill="#9aa0a6"/>
+     <!-- oil well B: undocumented -->
+     <rect x="452" y="40" width="14" height="330" fill="var(--steel)"/><rect x="448" y="28" width="22" height="14" rx="2" fill="var(--steel)"/>
+     <rect x="441" y="116" width="36" height="116" fill="none" stroke="var(--oleo-fill)" stroke-width="3" stroke-dasharray="6 5"/>
+     <g font-family="IBM Plex Sans,system-ui,sans-serif" font-weight="600">
+      <text x="20" y="148" fill="#fff" font-size="15" data-pt="Aquífero (ex.: Açu)">Aquifer (e.g. Açu)</text>
+      <text x="20" y="250" fill="#fff" font-size="15" data-pt="Selo de folhelho">Shale seal</text>
+      <text x="430" y="378" fill="#f3e2bf" font-size="15" data-pt="Óleo">Oil</text>
+      <text x="132" y="60" fill="var(--ink)" font-size="14" data-pt="Poço de água">Water well</text>
+      <text x="286" y="104" fill="var(--ink)" font-size="12" text-anchor="end" data-pt="cimento documentado">cement documented</text>
+      <text x="459" y="22" fill="var(--oleo)" font-size="14" text-anchor="middle" data-pt="o cimento cobre?">is the cement across?</text>
+      <text x="488" y="186" fill="var(--oleo-fill)" font-size="34">?</text>
+      <text x="580" y="146" fill="#fff" font-size="11" text-anchor="end" opacity=".95" data-pt="topo ± incerteza">top ± uncertainty</text>
+     </g>
+     <g font-family="IBM Plex Mono,ui-monospace,monospace" font-weight="500" font-size="15">
+      <g class="mk mk1"><circle cx="210" cy="172" r="15" fill="var(--card-solid)" stroke="var(--agua)" stroke-width="3"/><text x="210" y="178" text-anchor="middle" fill="var(--agua)">1</text></g>
+      <g class="mk mk2"><circle cx="420" cy="178" r="15" fill="var(--card-solid)" stroke="var(--gold)" stroke-width="3"/><text x="420" y="184" text-anchor="middle" fill="var(--gold)">2</text></g>
+      <g class="mk mk3"><circle cx="70" cy="64" r="15" fill="var(--card-solid)" stroke="var(--sky)" stroke-width="3"/><text x="70" y="70" text-anchor="middle" fill="var(--sky)">3</text></g>
+     </g>
+    </svg>
+   </div>
+
+   <div class="qs" id="qs">
+    <button class="q q1" type="button" aria-expanded="true" aria-controls="d1" data-k="1">
+     <span class="qn"><i>1</i><span data-pt="ONDE">WHERE</span></span>
+     <span class="qt" data-pt="Onde está a água doce perto do petróleo?">Where is the fresh water near oil?</span>
+     <span class="big" data-pt="Mapa de 1 km">1-km map</span>
+     <span class="sub" data-pt="Profundidade do topo, espessura e incerteza do aquífero Açu">Depth to top, thickness and uncertainty of the Açu aquifer</span>
+     <span class="det" id="d1">
+      <span class="tag l" data-pt="Lido do documento">Read from document</span> <span class="tag i" data-pt="Inferido">Inferred</span>
+      <ul>
+       <li data-pt="Topos de formação lidos em 451 arquivos antigos de poços de petróleo.">Formation tops read from 451 old oil-well files.</li>
+       <li data-pt="Cruzados com 156.000 poços de água públicos (SIAGAS).">Cross-checked against 156,000 public water wells (SIAGAS).</li>
+       <li data-pt="Defendemos o topo: erro mediano de 24 m em teste cego.">We defend the top: 24 m median error in a blind test.</li>
+      </ul>
+     </span>
+    </button>
+    <button class="q q2" type="button" aria-expanded="false" aria-controls="d2" data-k="2">
+     <span class="qn"><i>2</i><span data-pt="PRIORIDADE">PRIORITY</span></span>
+     <span class="qt" data-pt="Quais poços merecem investigação prioritária?">Which wells deserve priority investigation?</span>
+     <span class="big" data-pt="63 de ~7.600">63 of ~7,600</span>
+     <span class="sub" data-pt="poços profundos com revestimento e cimento no Açu documentados em arquivo público">deep wells with casing and cement across the Açu documented in public files</span>
+     <span class="det" id="d2" hidden>
+      <span class="tag c" data-pt="Calculado">Calculated</span> <span class="tag l" data-pt="Lido do documento">Read from document</span>
+      <ul>
+       <li data-pt="~7.600 poços de petróleo passam do topo do Açu.">~7,600 oil wells reach deeper than the Açu top.</li>
+       <li data-pt="Isso é uma lacuna de documentação, não evidência de contaminação.">That is a documentation gap, not evidence of contamination.</li>
+       <li data-pt="Proximidade é triagem, não prova: diz onde olhar primeiro.">Proximity is screening, not proof: it says where to look first.</li>
+      </ul>
+     </span>
+    </button>
+    <button class="q q3" type="button" aria-expanded="false" aria-controls="d3" data-k="3">
+     <span class="qn"><i>3</i><span data-pt="VALOR">VALUE</span></span>
+     <span class="qt" data-pt="Quem pagaria para saber?">Who would pay to know?</span>
+     <span class="big" data-pt="Quem decide no subsolo">Whoever decides underground</span>
+     <span class="sub" data-pt="Operadoras, água e saneamento, reguladores, investidores">Operators, water utilities, regulators, investors</span>
+     <span class="det" id="d3" hidden>
+      <ul>
+       <li data-pt="Antes de abandonar um poço: quais olhar primeiro.">Before plugging a well: which ones to check first.</li>
+       <li data-pt="Antes de furar para água: onde o aquífero está e a que profundidade.">Before drilling for water: where the aquifer is, and how deep.</li>
+       <li data-pt="Antes de licenciar ou investir: o que o dado público já diz, e o que não diz.">Before licensing or investing: what the public record already says, and what it doesn't.</li>
+      </ul>
+     </span>
+    </button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- PIPELINE -->
+<section id="how" aria-labelledby="how-h">
+ <div class="wrap">
+  <div class="sec-h">
+   <span class="eyebrow" data-pt="Como funciona · Orquestra">How it works · Orquestra</span>
+   <h2 id="how-h" data-pt="Do registro público à decisão, em seis passos.">From public record to decision, in six steps.</h2>
+   <p class="lead" data-pt="A máquina por trás se chama Orquestra. Ela lê, extrai, testa às cegas e só então desenha o mapa.">The machine behind it is called Orquestra. It reads, extracts, tests blind, and only then draws the map.</p>
+  </div>
+  <div class="sources">
+   <div class="src card"><b>~52,000</b><span data-pt="arquivos públicos de poços da ANP<br>(PDFs escaneados)">public well files from ANP,<br>Brazil's oil regulator (scanned PDFs)</span></div>
+   <div class="src card"><b>156,000</b><span data-pt="poços de água públicos<br>(SIAGAS, Serviço Geológico do Brasil)">public water wells<br>(SIAGAS, Geological Survey of Brazil)</span></div>
+  </div>
+  <ol class="pipe">
+   <li class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6"/></svg></span><h3 data-pt="Registro público">Public records</h3><p data-pt="Relatórios de poço, perfis e cadastros que já são públicos.">Well reports, logs and registries that are already public.</p></li>
+   <li class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V4h3M21 7V4h-3M3 17v3h3M21 17v3h-3"/><path d="M7 9h10M7 12h10M7 15h6"/></svg></span><h3 data-pt="Ler (OCR)">Read (OCR)</h3><p data-pt="Páginas escaneadas viram texto, com a página de origem guardada.">Scanned pages become text, with the source page kept.</p></li>
+   <li class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/><path d="m16 15 2 2 4-4"/></svg></span><h3 data-pt="Extrair">Extract</h3><p data-pt="Topos de formação, revestimento, cimento e temperatura.">Formation tops, casing, cement and temperature.</p></li>
+   <li class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8" stroke-dasharray="2 2"/></svg></span><h3 data-pt="Validar às cegas">Validate blind</h3><p data-pt="Esconde um bloco de 15 km, prevê e compara.">Hide a 15-km block, predict it, compare.</p></li>
+   <li class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><h3 data-pt="Mapa com incerteza">Map with uncertainty</h3><p data-pt="Cada célula de 1 km tem valor e margem.">Every 1-km cell has a value and a margin.</p></li>
+   <li class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span><h3 data-pt="Decisão">Decisions</h3><p data-pt="Onde medir, quais poços olhar, onde furar.">Where to measure, which wells to check, where to drill.</p></li>
+  </ol>
+  <div class="laptop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg><span data-pt="<b>Tudo roda num só notebook.</b> Sem data center: o custo está na leitura cuidadosa, não no hardware.">
+   <b>All of it runs on one laptop.</b> No data centre: the cost is in careful reading, not in hardware.</span></div>
+ </div>
+</section>
+
+<!-- RESULT -->
+<section class="alt" id="result" aria-labelledby="res-h">
+ <div class="wrap">
+  <div class="sec-h">
+   <span class="eyebrow" data-pt="Resultado · aquífero Açu">Result · Açu aquifer</span>
+   <h2 id="res-h" data-pt="451 poços, uma grade de 1 km, testada às cegas.">451 wells, one 1-km grid, tested blind.</h2>
+   <p class="lead" data-pt="O topo do Açu foi lido nos arquivos de 451 poços de petróleo e interpolado numa grade de 1 km. No teste cego com blocos espaciais de 15 km, o erro mediano no topo é de 24 m. Base e espessura ficam a ~84 m de estudos publicados: são preliminares.">The Açu top was read from the files of 451 oil wells and interpolated onto a 1-km grid. In a blind test with 15-km spatial blocks, the median error on the top is 24 m. Base and thickness sit ~84 m from published studies: they are preliminary.</p>
+  </div>
+  <div class="res">
+   <div class="card">
+    <h3 data-pt="Teste cego com blocos de 15 km">Blind test with 15-km blocks</h3>
+    <svg viewBox="0 0 520 300" role="img" aria-labelledby="bt-t">
+     <title id="bt-t" data-pt="Esquema do teste cego: a bacia é dividida em blocos de 15 km; um bloco é escondido, o modelo prevê o topo nele usando só os outros blocos, e o erro é medido nos poços escondidos. Repete para cada bloco.">Blind-test scheme: the basin is split into 15-km blocks; one block is hidden, the model predicts the top inside it using only the other blocks, and the error is measured at the hidden wells. Repeat for every block.</title>
+     <defs><pattern id="grid" width="52" height="52" patternUnits="userSpaceOnUse"><path d="M52 0H0V52" fill="none" stroke="var(--line2)" stroke-width="1"/></pattern>
+      <clipPath id="basin"><path d="M40 70 Q70 30 120 40 Q150 60 190 90 Q260 80 330 92 Q400 80 450 110 Q490 150 470 200 Q420 230 330 220 Q250 240 170 232 Q90 240 50 200 Q20 140 40 70Z"/></clipPath></defs>
+     <path d="M40 70 Q70 30 120 40 Q150 60 190 90 Q260 80 330 92 Q400 80 450 110 Q490 150 470 200 Q420 230 330 220 Q250 240 170 232 Q90 240 50 200 Q20 140 40 70Z" fill="var(--agua2)" stroke="var(--agua)" stroke-width="2"/>
+     <rect width="520" height="260" fill="url(#grid)" clip-path="url(#basin)"/>
+     <rect x="208" y="104" width="52" height="52" fill="var(--c)" opacity=".2"/>
+     <rect x="208" y="104" width="52" height="52" fill="none" stroke="var(--c)" stroke-width="3"/>
+     <g fill="var(--ink)">
+      <circle cx="80" cy="120" r="3.5"/><circle cx="96" cy="150" r="3.5"/><circle cx="120" cy="96" r="3.5"/><circle cx="140" cy="170" r="3.5"/><circle cx="168" cy="128" r="3.5"/><circle cx="186" cy="196" r="3.5"/><circle cx="290" cy="130" r="3.5"/><circle cx="306" cy="176" r="3.5"/><circle cx="340" cy="120" r="3.5"/><circle cx="372" cy="160" r="3.5"/><circle cx="410" cy="140" r="3.5"/><circle cx="250" cy="196" r="3.5"/><circle cx="72" cy="180" r="3.5"/><circle cx="150" cy="72" r="3.5"/>
+     </g>
+     <g fill="var(--card-solid)" stroke="var(--c)" stroke-width="2.5"><circle cx="222" cy="120" r="5"/><circle cx="244" cy="140" r="5"/><circle cx="236" cy="116" r="5"/></g>
+     <g font-family="IBM Plex Sans,system-ui,sans-serif" font-size="13" font-weight="500" fill="var(--mut)">
+      <path d="M260 104 L300 60" stroke="var(--c)" stroke-width="1.5"/>
+      <text x="304" y="52" fill="var(--c)" font-weight="600" data-pt="bloco escondido (15 km)">hidden block (15 km)</text>
+      <text x="304" y="68" data-pt="previsto só com os outros blocos">predicted from the others only</text>
+      <g transform="translate(20 268)"><circle cx="6" cy="0" r="3.5" fill="var(--ink)"/><text x="16" y="4" data-pt="poço usado no ajuste">well used to fit</text>
+       <circle cx="186" cy="0" r="5" fill="var(--card-solid)" stroke="var(--c)" stroke-width="2.5"/><text x="198" y="4" data-pt="poço escondido: mede o erro">hidden well: measures the error</text></g>
+     </g>
+    </svg>
+    <p class="note" data-pt="Blocos espaciais evitam a trapaça comum: prever um poço usando o vizinho de 200 m.">Spatial blocks avoid the usual cheat: predicting a well from its neighbour 200 m away.</p>
+   </div>
+   <div class="card">
+    <h3 data-pt="Erro, em metros">Error, in metres</h3>
+    <div class="err-row">
+     <div class="lbl"><span data-pt="Topo do Açu · teste cego (mediana)">Açu top · blind test (median)</span><span class="ok">24 m · <span data-pt="defendido">defended</span></span></div>
+     <div class="track" role="img" aria-label="24 metres" data-pt-aria="24 metros"><i style="width:24%;background:var(--ok)"></i></div>
+    </div>
+    <div class="err-row">
+     <div class="lbl"><span data-pt="Base e espessura · vs. estudos publicados">Base and thickness · vs published studies</span><span class="no">~84 m · <span data-pt="preliminar">preliminary</span></span></div>
+     <div class="track" role="img" aria-label="about 84 metres" data-pt-aria="cerca de 84 metros"><i style="width:84%;background:repeating-linear-gradient(135deg,var(--no) 0 8px,color-mix(in srgb,var(--no) 60%,transparent) 8px 14px)"></i></div>
+    </div>
+    <div class="scale" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100 m</span></div>
+    <p class="note"><span class="tag c" data-pt="Calculado">Calculated</span> <span data-pt="Por isso o topo é o número que defendemos; base e espessura aparecem marcadas como preliminares. Quando a base melhorar, esta página diz.">So the top is the number we defend; base and thickness are shown marked preliminary. When the base improves, this page will say so.</span></p>
+   </div>
+  </div>
+
+  <div class="gain card">
+   <div class="paper">
+    <img src="assets/acu-gain-1200.webp" srcset="assets/acu-gain-1200.webp 1200w, assets/acu-gain.webp 2158w" sizes="(min-width: 1000px) 720px, 100vw" width="2158" height="808" loading="lazy" decoding="async"
+     alt="Two maps of the Açu aquifer coloured by expected information gain from one new measurement. Left, targeting oil fields plus 5 km: the best 10 points cluster in the north-west. Right, targeting the whole basin: the best 10 points cluster in the east, where uncertainty is highest. Triangles and squares mark published reference points."
+     data-pt-alt="Dois mapas do aquífero Açu coloridos pelo ganho de informação esperado de uma medição nova. À esquerda, mirando os campos de petróleo mais 5 km: os 10 melhores pontos ficam no noroeste. À direita, mirando a bacia inteira: os 10 melhores ficam no leste, onde a incerteza é maior. Triângulos e quadrados marcam pontos publicados de referência.">
+   </div>
+   <div>
+    <span class="eyebrow" data-pt="Próxima medição">Best next measurement</span>
+    <h3 style="margin-top:10px" data-pt="Onde uma medição nova mais reduz a incerteza.">Where one new measurement reduces uncertainty most.</h3>
+    <p data-pt="Círculos vermelhos: os 10 melhores pontos, a pelo menos 15 km um do outro. À esquerda, para os campos de petróleo; à direita, para a bacia toda.">Red circles: the 10 best spots, at least 15 km apart. Left, for the oil fields; right, for the whole basin.</p>
+    <p data-pt="Em vez de &ldquo;precisamos de mais dados&rdquo;, uma lista curta de onde medir primeiro.">Instead of &ldquo;we need more data&rdquo;, a short list of where to measure first.</p>
+    <p style="margin-top:12px"><span class="tag i" data-pt="Inferido">Inferred</span> <span data-pt="· Rótulos do mapa em português.">· Map labels in Portuguese.</span></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- DOCUMENTATION GAP -->
+<section id="gap" aria-labelledby="gap-h">
+ <div class="wrap">
+  <div class="gap">
+   <div class="card">
+    <svg viewBox="0 0 604 466" role="img" aria-labelledby="wf-t" id="waffle">
+     <title id="wf-t" data-pt="Grade de 7.600 pontos, um por poço de petróleo mais fundo que o topo do Açu. Só 63 pontos estão coloridos: os poços com revestimento e cimento no aquífero documentados em arquivo público.">Grid of 7,600 dots, one per oil well deeper than the Açu top. Only 63 dots are coloured: the wells with casing and cement across the aquifer documented in public files.</title>
+     <defs><pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2" fill="var(--line2)"/></pattern></defs>
+     <rect x="2" y="2" width="600" height="456" fill="url(#dots)"/>
+     <g id="lit" fill="var(--agua)"></g>
+    </svg>
+    <div class="wleg"><span><i style="background:var(--line2)"></i><span data-pt="poço mais fundo que o topo do Açu (~7.600)">well deeper than the Açu top (~7,600)</span></span><span><i style="background:var(--agua)"></i><span data-pt="revestimento e cimento no Açu documentados (63)">casing and cement across the Açu documented (63)</span></span></div>
+   </div>
+   <div>
+    <span class="eyebrow" data-pt="Lacuna de documentação">Documentation gap</span>
+    <h2 id="gap-h" style="margin-top:12px" data-pt="Os arquivos públicos ficam em silêncio na maioria dos poços.">Public files are silent for most wells.</h2>
+    <div class="gap-num"><b>63</b><span data-pt="de ~7.600">of ~7,600</span></div>
+    <p class="lead" data-pt="Cerca de 7.600 poços de petróleo passam do topo do Açu. Os arquivos públicos documentam revestimento e cimento nesse trecho em só 63.">About 7,600 oil wells reach deeper than the Açu top. Public files document casing and cement across that interval for only 63.</p>
+    <div class="callout" data-pt="<b>Isso é uma lacuna de documentação, não evidência de contaminação.</b> Proximidade é triagem, não prova. O próximo passo é achar o registro que falta, ou medir.">
+     <b>This is a documentation gap, not evidence of contamination.</b> Proximity is screening, not proof. The next step is to find the missing record, or to measure.</div>
+    <p style="margin-top:14px"><span class="tag c" data-pt="Calculado">Calculated</span> <span class="tag l" data-pt="Lido do documento">Read from document</span></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- GEOTHERMAL -->
+<section class="alt" id="heat" aria-labelledby="heat-h">
+ <div class="wrap">
+  <div class="sec-h">
+   <span class="eyebrow" data-pt="Calor do subsolo">Heat underground</span>
+   <h2 id="heat-h" data-pt="Gradientes geotérmicos, refeitos poço a poço.">Geothermal gradients, redone well by well.</h2>
+   <p class="lead" data-pt="Temperaturas de fundo de poço lidas em 4.236 poços; 2.910 ficaram depois do controle de qualidade. O resultado é modesto, e é isso que mostramos.">Bottom-hole temperatures read from 4,236 wells; 2,910 kept after quality control. The result is modest, and that is what we show.</p>
+  </div>
+  <div class="heat">
+   <figure class="fig card">
+    <div class="paper">
+     <img src="assets/geothermal-1200.webp" srcset="assets/geothermal-1200.webp 1200w, assets/geothermal.webp 1909w" sizes="(min-width: 1000px) 740px, 100vw" width="1909" height="1103" loading="lazy" decoding="async"
+      alt="Map of onshore Brazil with 2,910 wells coloured by geothermal gradient, from 10 to 50 °C per km, and a table of gradients by basin with 95% confidence intervals: Potiguar 27.8, Sergipe 28.9, Alagoas 28.1, Espírito Santo 25.6, Recôncavo 25.8, and lower values in the Amazon, Parnaíba and São Francisco basins."
+      data-pt-alt="Mapa do Brasil em terra com 2.910 poços coloridos pelo gradiente geotérmico, de 10 a 50 °C por km, e uma tabela de gradientes por bacia com intervalo de confiança de 95%: Potiguar 27,8, Sergipe 28,9, Alagoas 28,1, Espírito Santo 25,6, Recôncavo 25,8, e valores menores nas bacias do Amazonas, Parnaíba e São Francisco. Rótulos em inglês.">
+    </div>
+    <figcaption class="figcap"><span data-pt="Bacias terrestres do Brasil. Preliminar.">Brazil's onshore basins. Preliminary.</span></figcaption>
+   </figure>
+   <div class="heat-side">
+    <div class="card"><b>4,236</b><span data-pt="poços com temperatura de fundo lida; 2.910 após o controle de qualidade">wells with bottom-hole temperature read; 2,910 after quality control</span><p style="margin-top:8px"><span class="tag l" data-pt="Lido do documento">Read from document</span></p></div>
+    <div class="card"><b>~26–29 °C/km</b><span data-pt="nas bacias com mais poços; modesto">in the basins with most wells; modest</span>
+     <div class="thermo" aria-hidden="true"><small>10</small><span class="bar"><i></i></span><small>50 °C/km</small></div>
+     <p style="margin-top:8px"><span class="tag c" data-pt="Calculado">Calculated</span></p></div>
+    <div class="card"><span data-pt="A maioria dos valores é temperatura de fundo crua ou extrapolada pelo documento; a correção de Horner só foi possível em 12 poços. Um número modesto e honesto vale mais para quem decide.">Most values are raw or document-extrapolated bottom-hole temperatures; a Horner correction was possible in 12 wells only. A modest, honest number is worth more to whoever decides.</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- HONESTY -->
+<section id="honesty" aria-labelledby="hon-h">
+ <div class="wrap">
+  <div class="sec-h">
+   <span class="eyebrow" data-pt="Honestidade">Honesty</span>
+   <h2 id="hon-h" data-pt="O que sabemos, e o que ainda não.">What we know, and what we don't yet.</h2>
+  </div>
+  <div class="hon">
+   <div class="card k">
+    <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg><span data-pt="O que sabemos">What we know</span></h3>
+    <ul>
+     <li><span data-pt="A profundidade do topo do Açu, com erro mediano de 24 m em teste cego.">The depth to the top of the Açu, with a 24 m median error in a blind test.</span></li>
+     <li><span data-pt="Onde uma medição nova reduz mais a incerteza.">Where one new measurement reduces uncertainty most.</span></li>
+     <li><span data-pt="Gradientes geotérmicos a partir de 4.236 poços: ~26–29 °C/km nas bacias principais.">Geothermal gradients from 4,236 wells: ~26–29 °C/km in the main basins.</span></li>
+     <li><span data-pt="Em quais 63 poços profundos o arquivo público documenta o cimento no Açu.">In which 63 deep wells the public file documents cement across the Açu.</span></li>
+    </ul>
+   </div>
+   <div class="card u">
+    <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke-dasharray="3 3"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span data-pt="O que ainda não sabemos">What we don't know yet</span></h3>
+    <ul>
+     <li><span data-pt="A base e a espessura do Açu: ~84 m de diferença para estudos publicados. Preliminares.">The base and thickness of the Açu: ~84 m off published studies. Preliminary.</span></li>
+     <li><span data-pt="Se os outros ~7.500 poços estão cimentados no Açu: os arquivos não dizem.">Whether the other ~7,500 deep wells are cemented across the Açu: the files don't say.</span></li>
+     <li><span data-pt="A salinidade da água pelos perfis de poço (Deep): ainda não vence uma linha de base só com profundidade. Pausado.">Water salinity from well logs (Deep): it does not yet beat a depth-only baseline. Paused.</span></li>
+     <li><span data-pt="Se um poço perto da água causa algum problema: proximidade é triagem, não prova.">Whether a well near water causes any problem: proximity is screening, not proof.</span></li>
+    </ul>
+   </div>
+  </div>
+  <div class="neg card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5"/></svg><span data-pt="<b>Resultado negativo, guardado no registro.</b> O Deep tentou ler a salinidade da água direto dos perfis de poço. Ele ainda não vence uma linha de base que usa só a profundidade, então está <b>pausado</b>. Não é uma linha promissora hoje; fica anotado, com a mesma visibilidade dos acertos."><b>Negative result, kept on record.</b> Deep tried to read water salinity straight from well logs. It does not yet beat a depth-only baseline, so it is <b>paused</b>. It is not a promising line today; it stays on the record, as visible as the wins.</span></div>
+ </div>
+</section>
+
+<!-- ORIGIN -->
+<section class="alt" id="origin" aria-labelledby="or-h">
+ <div class="wrap">
+  <div class="sec-h">
+   <span class="eyebrow" data-pt="Origem de cada número">Origin of every number</span>
+   <h2 id="or-h" data-pt="Todo número carrega de onde veio.">Every number carries where it came from.</h2>
+   <p class="lead" data-pt="Quatro selos, usados em todo o site e em todo relatório.">Four badges, used across this page and every report.</p>
+  </div>
+  <div class="orig">
+   <div class="card"><span class="tag m" data-pt="Medido">Measured</span><p data-pt="Alguém mediu no campo ou no laboratório.">Someone measured it, in the field or in a lab.</p><p class="ex" data-pt="Ex.: sal medido num poço de água público.">E.g. salinity measured in a public water well.</p></div>
+   <div class="card"><span class="tag l" data-pt="Lido do documento">Read from document</span><p data-pt="Extraído de um arquivo antigo, com a página de origem guardada.">Extracted from an old file, with the source page kept.</p><p class="ex" data-pt="Ex.: topos de formação em 451 arquivos.">E.g. formation tops in 451 files.</p></div>
+   <div class="card"><span class="tag c" data-pt="Calculado">Calculated</span><p data-pt="Derivado de dados acima por uma conta declarada.">Derived from the data above by a stated formula.</p><p class="ex" data-pt="Ex.: erro mediano de 24 m no teste cego.">E.g. the 24 m median blind-test error.</p></div>
+   <div class="card"><span class="tag i" data-pt="Inferido">Inferred</span><p data-pt="Estimado por um modelo, sempre com incerteza.">Estimated by a model, always with uncertainty.</p><p class="ex" data-pt="Ex.: a grade de 1 km do Açu.">E.g. the 1-km Açu grid.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- WHO USES -->
+<section id="use" aria-labelledby="use-h">
+ <div class="wrap">
+  <div class="sec-h">
+   <span class="eyebrow" data-pt="Quem usa">Who uses it</span>
+   <h2 id="use-h" data-pt="Para quem decide antes de furar, abandonar ou licenciar.">For whoever decides before drilling, plugging or licensing.</h2>
+  </div>
+  <div class="use">
+   <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M8 6h8M7 10h10M6 22l6-12 6 12"/></svg><h3 data-pt="Operadoras em terra">Onshore operators</h3><p data-pt="Quais poços olhar primeiro antes do abandono, com o que o arquivo já diz.">Which wells to check first before plugging, with what the file already says.</p></div>
+   <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg><h3 data-pt="Água e saneamento">Water utilities</h3><p data-pt="Onde está o aquífero e a que profundidade, antes de furar.">Where the aquifer is and how deep, before drilling.</p></div>
+   <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg><h3 data-pt="Reguladores e meio ambiente">Regulators and agencies</h3><p data-pt="Uma triagem reprodutível, com a origem de cada número.">A reproducible screening, with the origin of every number.</p></div>
+   <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><h3 data-pt="Investidores e seguradoras">Investors and insurers</h3><p data-pt="O que o registro público diz sobre um ativo em terra, e o que falta.">What the public record says about an onshore asset, and what is missing.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" aria-labelledby="ct-h" style="padding-top:0">
+ <div class="wrap">
+  <div class="contact card">
+   <div>
+    <h2 id="ct-h" data-pt="Vamos conversar sobre o subsolo da sua área.">Let's talk about the subsurface of your area.</h2>
+    <p class="lead" style="margin-top:12px" data-pt="Respondemos em até um dia útil, de segunda a sexta. Em português ou inglês.">We reply within one business day, Monday to Friday. In English or Portuguese.</p>
+   </div>
+   <div class="cta">
+    <a class="btn p" href="mailto:contato@resonanza.com.br?subject=ResonAnza">contato@resonanza.com.br</a>
+    <a class="btn s" href="https://wa.me/5591992875776" rel="noopener" data-pt="WhatsApp">WhatsApp</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="wrap">
+  <span>© 2026 ResonAnza · Belém/PA, Brazil · CNPJ 67.046.121/0001-45</span>
+  <span data-pt="Dados públicos: ANP e SIAGAS (Serviço Geológico do Brasil).">Public data: ANP and SIAGAS (Geological Survey of Brazil).</span>
+ </div>
+</footer>
+
+<script>
+(function(){
+ var d=document,root=d.documentElement;
+ // 63 lit dots in the waffle (first cells, row-major, 100 per row)
+ var g=d.getElementById('lit');if(g){var s='';for(var k=0;k<63;k++){var x=2+(k%100)*6+3,y=2+Math.floor(k/100)*6+3;s+='<circle cx="'+x+'" cy="'+y+'" r="2.4"/>';}g.innerHTML=s;}
+ // Three questions <-> cross-section
+ var qs=[].slice.call(d.querySelectorAll('.q')),cs=d.getElementById('corte');
+ qs.forEach(function(q){q.addEventListener('click',function(){qs.forEach(function(x){var on=x===q;x.setAttribute('aria-expanded',on);d.getElementById(x.getAttribute('aria-controls')).hidden=!on;});cs.dataset.q=q.dataset.k;});});
+ // Theme
+ d.getElementById('theme').addEventListener('click',function(){
+  var dark=root.dataset.theme!=='light';
+  root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('rz-theme',root.dataset.theme)}catch(e){}});
+ // Language (English in the HTML; Portuguese in data-pt)
+ var meta={en:{t:d.title,d:d.querySelector('meta[name=description]').content},
+  pt:{t:'ResonAnza · Mapas da água subterrânea perto de campos de petróleo, com dado público',d:'A ResonAnza é uma plataforma de geociência com IA que transforma décadas de registros públicos de exploração de petróleo em mapas da água subterrânea perto de campos em terra, com incerteza explícita e a origem de cada número.'}};
+ function setLang(l){
+  root.lang=l==='pt'?'pt-BR':'en';root.dataset.lang=l;
+  d.querySelectorAll('[data-pt]').forEach(function(e){if(e.dataset.en===undefined)e.dataset.en=e.innerHTML;e.innerHTML=l==='pt'?e.dataset.pt:e.dataset.en;});
+  d.querySelectorAll('[data-pt-alt]').forEach(function(e){if(e.dataset.enAlt===undefined)e.dataset.enAlt=e.alt;e.alt=l==='pt'?e.dataset.ptAlt:e.dataset.enAlt;});
+  d.querySelectorAll('[data-pt-aria]').forEach(function(e){if(e.dataset.enAria===undefined)e.dataset.enAria=e.getAttribute('aria-label');e.setAttribute('aria-label',l==='pt'?e.dataset.ptAria:e.dataset.enAria);});
+  d.title=meta[l].t;d.querySelector('meta[name=description]').content=meta[l].d;
+  var b=d.getElementById('lang');b.querySelector('.l-en').className='l-en '+(l==='en'?'on':'off');b.querySelector('.l-pt').className='l-pt '+(l==='pt'?'on':'off');
+ }
+ setLang(root.dataset.lang==='pt'?'pt':'en');
+ d.getElementById('lang').addEventListener('click',function(){var l=root.dataset.lang==='pt'?'en':'pt';setLang(l);try{localStorage.setItem('rz-lang',l)}catch(e){}});
+})();
+</script>
+</body>
+</html>
